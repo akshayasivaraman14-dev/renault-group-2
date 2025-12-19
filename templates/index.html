@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NTNIDS – AI Network Security</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>NTNIDS</h1>
+    <p class="subtitle">AI-Based Network Traffic Intrusion Detection</p>
+
+    <form method="POST">
+        <input name="duration" placeholder="Duration" required>
+        
+        <select name="protocol">
+            <option value="0">TCP</option>
+            <option value="1">UDP</option>
+        </select>
+
+        <input name="packet_size" placeholder="Packet Size" required>
+        <input name="flow_bytes" placeholder="Flow Bytes" required>
+        <input name="flow_packets" placeholder="Flow Packets" required>
+
+        <button type="submit">Analyze Traffic</button>
+    </form>
+
+    {% if result %}
+        <div class="result">{{ result }}</div>
+        <p class="explain">{{ advice }}</p>
+
+        <script>
+            const msg = new SpeechSynthesisUtterance("{{ voice_text }}");
+            msg.rate = 0.9;
+            msg.pitch = 1;
+            window.speechSynthesis.speak(msg);
+        </script>
+    {% endif %}
+</div>
+
+</body>
+</html>
